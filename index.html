@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff7f2" />
+  <title>Our Little Arcade ♡ — Private Two-Player Game Room</title>
+  <meta name="description" content="A private two-player game room for Lado &amp; Dodo — Love UNO, Love Ludo, Guess My Number, Favourites Quiz and Sharing Notes, woven with all the little things you both love." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="nav-brand" href="#top">our little arcade <span>♡</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#room">The room</a>
+      <a href="#games">Games</a>
+      <a href="#profiles">Their favourites</a>
+      <a href="#notesCorner">Love prompts</a>
+    </nav>
+    <button class="btn btn-small btn-primary" type="button" id="navRoomBtn">Open room <span aria-hidden="true">↗</span></button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-label="Welcome">
+      <div class="hero-sky" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="cloud cloud-a"></div>
+        <div class="cloud cloud-b"></div>
+        <div class="hill hill-back"></div>
+        <div class="hill hill-front"></div>
+      </div>
+      <div class="hero-inner">
+        <p class="eyebrow">two players · one private code · every little thing you love</p>
+        <h1>A tiny world for <span class="script">us</span><span class="heart">♡</span></h1>
+        <p class="hero-sub">Love UNO, Love Ludo, Guess My Number, a favourites quiz and a place to share notes about our feelings — each one on its <strong>own dedicated page</strong>, one game at a time, sprinkled with the cats, autumn skies, Arijit songs, Siolim pizza and chocolate brownie ice-cream.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#room">Enter the private room <span aria-hidden="true">↘</span></a>
+          <a class="btn btn-ghost" href="#games">Pick a game ↗</a>
+          <a class="btn btn-ghost" href="#profiles">Explore their favourites</a>
+        </div>
+        <p class="hero-whisper">one game · one page · two players · one private code ♡</p>
+      </div>
+    </section>
+
+    <!-- PRIVATE ROOM -->
+    <section class="section section-blush" id="room">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">just the two of you</p>
+          <h2 class="section-title">The <em>private room</em></h2>
+          <p class="section-desc">Create a room, share the 6-letter code or invite link, then choose <strong>one game</strong>. Each game opens on its own page — only that one game, nothing else competing for attention. No accounts, no uploads.</p>
+        </div>
+
+        <div class="room-shell">
+          <!-- Lobby home -->
+          <div id="lobbyHome" class="lobby-panel">
+            <div class="lobby-intro">
+              <div class="brand-mark" aria-hidden="true">US<span>♡</span></div>
+              <h3>Set your seat</h3>
+              <p>Pick your name and your side — your favourites become part of the games.</p>
+            </div>
+            <div class="lobby-form">
+              <label class="field">
+                <span>Your name</span>
+                <input id="nameInput" type="text" maxlength="18" placeholder="e.g. Lado or Dodo" autocomplete="nickname" />
+              </label>
+              <div class="field">
+                <span>Which one are you?</span>
+                <div class="side-picker" id="sidePicker" role="group" aria-label="Choose your side">
+                  <button class="side-chip selected" type="button" data-side="him" aria-pressed="true">🖤 Him <small>Cats · Autumn · Black</small></button>
+                  <button class="side-chip" type="button" data-side="her" aria-pressed="false">🌸 Her <small>Soft colours · Mountains</small></button>
+                </div>
+              </div>
+              <button id="createBtn" class="btn btn-primary btn-block btn-large" type="button">Create a private room <span aria-hidden="true">→</span></button>
+              <div class="divider"><span>or join your partner's room</span></div>
+              <div class="join-row">
+                <input id="codeInput" type="text" maxlength="6" placeholder="CODE" autocomplete="off" spellcheck="false" inputmode="text" aria-label="Room code" />
+                <button id="joinBtn" class="btn btn-secondary" type="button">Join</button>
+              </div>
+              <p class="helper" id="lobbyError" role="alert"></p>
+              <button id="localBtn" class="link-btn" type="button">Or play both sides on this device (Pass &amp; Play) ♡</button>
+              <p class="lobby-note">🔒 Rooms live only in your browsers while you play. Refresh-safe for the host; nothing is ever stored on a server.</p>
+            </div>
+          </div>
+
+          <!-- Waiting / room created -->
+          <div id="roomWait" class="lobby-panel hidden">
+            <p class="eyebrow" id="waitEyebrow">your room is ready</p>
+            <h3 class="wait-title">Share this code with your person</h3>
+            <div class="code-display" id="roomCodeDisplay" title="Click to copy code">------</div>
+            <p class="code-caption">Copy the code, or send the invite link</p>
+            <div class="wait-buttons">
+              <button id="copyLinkBtn" class="btn btn-primary" type="button">Copy invite link</button>
+              <button id="copyCodeBtn" class="btn btn-ghost" type="button">Copy code</button>
+            </div>
+            <div class="seat-list" id="seatList"></div>
+            <p class="wait-status" id="waitStatus">Waiting for player 2 to join…</p>
+            <div id="pickGameWrap" class="pick-game-wrap hidden">
+              <p class="eyebrow">only one game per page · choose one to open</p>
+              <div class="game-picker" id="waitingGamePicker"></div>
+            </div>
+            <button id="leaveRoomBtn" class="link-btn" type="button">Leave room</button>
+            <p class="helper" id="waitError" role="alert"></p>
+          </div>
+        </div>
+        <div id="roomGameNotice" class="room-game-notice hidden"></div>
+      </div>
+    </section>
+
+    <!-- GAMES MENU — each game has its own page -->
+    <section class="section section-cream" id="games">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">one game · one page · pick just one</p>
+          <h2 class="section-title">Games made for <em>the two of you</em></h2>
+          <p class="section-desc">Each game lives on its own page — tap one to open it, and only that game appears. Every game carries a piece of your story: his black &amp; autumn, her soft colours &amp; mountains, and all the favourite things in between.</p>
+        </div>
+        <div class="games-grid" id="gamesGrid"></div>
+      </div>
+    </section>
+
+    <!-- THEIR FAVOURITES -->
+    <section class="section" id="profiles">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">the details that make it yours</p>
+          <h2 class="section-title">Everything you both <em>love</em></h2>
+          <p class="section-desc">The little lists that became the cards, squares, clues and notes inside the arcade — kept exactly the way you said them.</p>
+        </div>
+        <div class="profile-tabs" id="profileTabs" role="tablist" aria-label="Choose a profile">
+          <button class="profile-tab active" type="button" data-profile="him" aria-selected="true">🖤 Him</button>
+          <button class="profile-tab" type="button" data-profile="her" aria-selected="false">🌸 Her</button>
+          <button class="profile-tab" type="button" data-profile="both" aria-selected="false">💞 Shared &amp; favourite moment</button>
+        </div>
+        <div id="profilePanel" class="profile-panel"></div>
+      </div>
+    </section>
+
+    <!-- LOVE PROMPTS -->
+    <section class="section section-sunset" id="notesCorner">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">little rewards &amp; reasons to smile</p>
+          <h2 class="section-title">The <em>love deck</em></h2>
+          <p class="section-desc">Win a round and one of these pops up. Or pick one whenever you want a tiny date idea.</p>
+        </div>
+        <div class="love-deck-actions">
+          <button class="btn btn-primary" type="button" id="drawLoveBtn">Draw a love card ✦</button>
+        </div>
+        <div class="love-deck" id="loveDeck"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-script">Made for the two of you <span>♡</span></p>
+      <p class="footer-sub">autumn, dramatic skies, Arijit on repeat, chocolate brownie ice-cream &amp; sharing notes about our feelings</p>
+      <p class="footer-tiny">Static &amp; private · no accounts, no servers, no uploads · only the 6-letter code opens your room</p>
+    </div>
+  </footer>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" onerror="this.dataset.failed='1'"></script>
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
